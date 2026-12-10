@@ -2,7 +2,7 @@
 @component
 Renders a trigger that shows a short description on hover, keyboard focus
 and tap, on Zag's tooltip machine; a tap outside or Escape closes it. One is
-open at a time. The content is phrasing only, never links or controls (an
+open at a time, delegated tips included. The content is phrasing only, never links or controls (an
 ARIA tooltip); anything interactive, a link trigger included, belongs in a
 HoverCard. The body mounts on first open, portalled into the environment's
 container, so server markup holds the trigger alone.

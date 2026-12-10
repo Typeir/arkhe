@@ -10,6 +10,7 @@
 import '@testing-library/jest-dom/vitest';
 import './quiet';
 import './resizeObserver';
+import './popover';
 import './scrollTo';
 import './searchElement';
 import { cleanup } from '@testing-library/react';

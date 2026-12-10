@@ -43,6 +43,7 @@ export { Picker, type PickerProps } from './select/Picker.js';
 export { Popover, type PopoverProps } from './overlay/Popover.js';
 export { Progress, type ProgressProps } from './feedback/Progress.js';
 export { RadioGroup, type RadioGroupProps } from './choice/RadioGroup.js';
+export { RichTip, type RichTipProps } from './hint/RichTip.js';
 export { Search, type SearchProps } from './select/Search.js';
 export { Select, type SelectProps } from './select/Select.js';
 export { Separator, type SeparatorProps } from './section/Separator.js';
@@ -60,9 +61,16 @@ export {
   type TextAreaProps,
   type TextInputProps,
 } from './field/TextInput.js';
+export { TipLayer, type TipLayerProps } from './hint/TipLayer.js';
 export { ToggleGroup, type ToggleGroupProps } from './choice/ToggleGroup.js';
 export { Tooltip, type TooltipProps } from './hint/Tooltip.js';
 export { VirtualList, type VirtualListProps } from './list/VirtualList.js';
+export {
+  richTipAttrs,
+  tipAttrs,
+  type RichTipAttrs,
+  type TipAttrs,
+} from '@arkhe/core';
 export type {
   AccordionItem,
   ArkheLabels,

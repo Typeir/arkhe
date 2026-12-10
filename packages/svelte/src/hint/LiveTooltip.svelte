@@ -27,6 +27,7 @@ replays the waking event, and renders the body once opened.
   import type { HTMLAttributes } from 'svelte/elements';
   import {
     ARKHE_CLASS,
+    claimTooltipLane,
     floatingMachineProps,
     TOOLTIP_GUTTER,
   } from '@arkhe/core';
@@ -100,6 +101,13 @@ replays the waking event, and renders the body once opened.
   }));
   $effect.pre(() => {
     sleeper.report(hint.trigger);
+  });
+  const opened = $derived(api.open);
+  $effect(() => {
+    if (!opened) return undefined;
+    return claimTooltipLane(() => {
+      commit(false);
+    });
   });
   onMount(() => {
     const el = env()

@@ -68,6 +68,7 @@ export {
   default as RadioGroup,
   type RadioGroupProps,
 } from './choice/RadioGroup.svelte';
+export { default as RichTip, type RichTipProps } from './hint/RichTip.svelte';
 export { default as Search, type SearchProps } from './select/Search.svelte';
 export { default as Select, type SelectProps } from './select/Select.svelte';
 export {
@@ -93,6 +94,10 @@ export {
   type TextInputProps,
 } from './field/TextInput.svelte';
 export {
+  default as TipLayer,
+  type TipLayerProps,
+} from './hint/TipLayer.svelte';
+export {
   default as ToggleGroup,
   type ToggleGroupProps,
 } from './choice/ToggleGroup.svelte';
@@ -109,6 +114,12 @@ export {
 } from './base/context.js';
 export { useArkheEnvironment } from './base/environment.js';
 export { LUCIDE_ICONS } from './base/lucideIcons.js';
+export {
+  richTipAttrs,
+  tipAttrs,
+  type RichTipAttrs,
+  type TipAttrs,
+} from '@arkhe/core';
 export type {
   AccordionItem,
   ArkheLabels,

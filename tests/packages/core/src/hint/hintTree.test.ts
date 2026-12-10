@@ -113,3 +113,36 @@ describe('HintNode', () => {
     expect(outer.close).toHaveBeenCalledOnce();
   });
 });
+
+describe('HintNode.around', () => {
+  function page(boxes: Record<string, readonly object[]>) {
+    return {
+      getElementById: (id: string) =>
+        id in boxes
+          ? { contains: (node: object) => boxes[id]?.includes(node) ?? false }
+          : null,
+    } as unknown as Parameters<typeof HintNode.around>[0];
+  }
+
+  it('finds the innermost attached hint that holds the target', () => {
+    const mark = { nodeType: 1 } as unknown as Node;
+    const root = page({ 'outer-box': [mark], 'inner-box': [mark] });
+    const outer = new HintNode();
+    const inner = new HintNode(outer);
+    const stopInner = hint(inner, ['inner-trigger', 'inner-box']).detach;
+    const stopOuter = hint(outer, ['outer-trigger', 'outer-box']).detach;
+    expect(HintNode.around(root, mark)).toBe(inner);
+    stopInner();
+    expect(HintNode.around(root, mark)).toBe(outer);
+    stopOuter();
+    expect(HintNode.around(root, mark)).toBeUndefined();
+  });
+
+  it('finds nothing for a target outside every hint, or no node', () => {
+    const root = page({ box: [] });
+    const { detach } = hint(new HintNode(), ['box']);
+    expect(HintNode.around(root, { nodeType: 1 } as never)).toBeUndefined();
+    expect(HintNode.around(root, null)).toBeUndefined();
+    detach();
+  });
+});

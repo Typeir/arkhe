@@ -18,6 +18,8 @@ Svelte side of the parity scenes. Each scene must match its twin in
     Picker,
     Popover,
     Progress,
+    RichTip,
+    richTipAttrs,
     Select,
     Skeleton,
     SkeletonGroup,
@@ -25,6 +27,8 @@ Svelte side of the parity scenes. Each scene must match its twin in
     Tabs,
     TextArea,
     TextInput,
+    tipAttrs,
+    TipLayer,
     Tooltip,
     VirtualList,
   } from '@arkhe/svelte';
@@ -185,6 +189,21 @@ Svelte side of the parity scenes. Each scene must match its twin in
     charge
     {#snippet content()}Spend to act twice.{/snippet}
   </HoverCard>
+{:else if name === 'tip'}
+  <svg role="group" aria-label="Stock" width="40" height="20">
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+    <g tabindex="0" aria-label="Iron" {...tipAttrs('Iron\n12 units')}>
+      <rect width="10" height="10" />
+    </g>
+    <rect
+      x="20"
+      width="10"
+      height="10"
+      aria-label="Band"
+      {...richTipAttrs('band')} />
+  </svg>
+  <RichTip id="band">Usual range</RichTip>
+  <TipLayer openDelay={0} closeDelay={0} />
 {:else if name === 'hover-card'}
   <HoverCard title="Charge" openDelay={0}>
     charge

@@ -258,3 +258,30 @@ body {
     }
   }
 }
+
+.tip-chart,
+.tip-band {
+  display: block;
+  overflow: visible;
+
+  rect {
+    fill: var(--color-accent);
+  }
+
+  line {
+    stroke: var(--color-text);
+    stroke-width: 2;
+  }
+
+  [tabindex]:focus-visible {
+    outline: var(--border-width-xs) solid var(--color-text);
+  }
+}
+
+.tip-band rect {
+  fill: var(--color-border);
+}
+
+.tip-line {
+  display: block;
+}

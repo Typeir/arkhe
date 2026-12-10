@@ -98,6 +98,20 @@ function hover(name: string, role = 'button'): ParityStep {
 }
 
 /**
+ * Step: hover the element labelled `name`, such as an SVG mark.
+ *
+ * @function hoverLabel
+ * @param {string} name - Accessible label.
+ * @returns {ParityStep} Step.
+ */
+function hoverLabel(name: string): ParityStep {
+  return {
+    label: `hover ${name}`,
+    run: () => userEvent.hover(screen.getByLabelText(name)),
+  };
+}
+
+/**
  * Step: tap, with a finger, the element whose own text is `text`.
  *
  * @function tapText
@@ -183,6 +197,7 @@ export const PARITY_CASES: readonly ParityCase[] = [
     steps: [hover('resistance'), press('{Escape}'), tapText('resistance')],
   },
   { name: 'tooltip-inline', steps: [tapText('inner'), tapText('elsewhere')] },
+  { name: 'tip', steps: [hoverLabel('Iron'), hoverLabel('Band')] },
   { name: 'hover-card', steps: [hover('charge'), click('Pin Charge')] },
   {
     name: 'hover-card-link',

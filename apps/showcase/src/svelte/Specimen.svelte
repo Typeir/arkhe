@@ -39,6 +39,7 @@ Svelte specimen: every Arkhé component with the shared specimen data.
   import SelectSection from './SelectSection.svelte';
   import SkeletonSection from './SkeletonSection.svelte';
   import TabsSection from './TabsSection.svelte';
+  import TipSection from './TipSection.svelte';
 
   let pressed = $state(false);
   let name = $state('Rhomus');
@@ -208,6 +209,7 @@ Svelte specimen: every Arkhé component with the shared specimen data.
     </div>
   </section>
 
+  <TipSection />
   <SelectSection />
   <ChoiceSection />
   <CollapseSection />

@@ -46,21 +46,28 @@ import { ProgressSection } from './ProgressSection';
 import { SelectSection } from './SelectSection';
 import { SkeletonSection } from './SkeletonSection';
 import { TabsSection } from './TabsSection';
+import { TipSection } from './TipSection';
+
+/**
+ * Props of Section.
+ *
+ * @interface SectionProps
+ * @property {keyof typeof SPECIMEN_SECTIONS} id - Section id; names its heading.
+ * @property {ReactNode} children - Examples.
+ */
+interface SectionProps {
+  readonly id: keyof typeof SPECIMEN_SECTIONS;
+  readonly children: ReactNode;
+}
 
 /**
  * One specimen section: a heading and a row of examples.
  *
  * @component
- * @param {{ id: string, children: ReactNode }} props - Section id and examples.
+ * @param {SectionProps} props - Section id and examples.
  * @returns {JSX.Element} Section.
  */
-const Section = ({
-  id,
-  children,
-}: {
-  readonly id: keyof typeof SPECIMEN_SECTIONS;
-  readonly children: ReactNode;
-}): JSX.Element => (
+const Section = ({ id, children }: SectionProps): JSX.Element => (
   <section className='specimen' id={id}>
     <h2>{SPECIMEN_SECTIONS[id]}</h2>
     <div className='row'>{children}</div>
@@ -237,6 +244,7 @@ export const Specimen = (): JSX.Element => {
         <Menu trigger='Actions' items={SPECIMEN_MENU} onSelect={setPicked} />
         <output>Picked: {picked}</output>
       </Section>
+      <TipSection />
       <SelectSection />
       <ChoiceSection />
       <CollapseSection />
