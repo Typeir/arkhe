@@ -56,11 +56,11 @@ describe('FocusReturn', () => {
     );
     const memory = new FocusReturn();
     $('del1').focus();
-    memory.track(true, document);
+    memory.track(true, () => document);
     expect(memory.target()).toBeNull();
     $('del2').focus();
-    memory.track(true, document);
-    memory.track(false, document);
+    memory.track(true, () => document);
+    memory.track(false, () => document);
     $('r1').remove();
     expect(memory.target()).toBe($('del2'));
   });
@@ -68,11 +68,11 @@ describe('FocusReturn', () => {
   it('ranks the opener again on each opening and skips the body', () => {
     const $ = build('<button id="a"></button><button id="b"></button>');
     const memory = new FocusReturn();
-    memory.track(true, document);
-    memory.track(false, document);
+    memory.track(true, () => document);
+    memory.track(false, () => document);
     expect(memory.target()).toBeNull();
     $('a').focus();
-    memory.track(true, document);
+    memory.track(true, () => document);
     $('a').remove();
     expect(memory.target()).toBe($('b'));
   });
@@ -82,13 +82,13 @@ describe('FocusReturn', () => {
     const memory = new FocusReturn();
     const stop = memory.watch(document);
     $('a').dispatchEvent(new Event('pointerdown', { bubbles: true }));
-    memory.track(true, document);
+    memory.track(true, () => document);
     $('a').remove();
     expect(memory.target()).toBe($('b'));
     stop();
-    memory.track(false, document);
+    memory.track(false, () => document);
     $('b').dispatchEvent(new Event('pointerdown', { bubbles: true }));
-    memory.track(true, document);
+    memory.track(true, () => document);
     expect(memory.target()).toBeNull();
   });
 });

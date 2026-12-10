@@ -1,6 +1,6 @@
 /**
- * @fileoverview Root vitest config. One project per package; run one with
- * `--project <name>`. Tests mirror sources under `tests/<workspace>/src`.
+ * @fileoverview Root vitest config. One project per package, plus `ssr` for
+ * server renders; run one with `--project <name>`. Tests mirror sources under `tests/<workspace>/src`.
  *
  * @module vitest.config
  * @version 1.0.0
@@ -28,6 +28,15 @@ const alias = {
   '@tests': resolve('tests'),
 };
 
+/**
+ * Server-render tests: they run in the `ssr` project, in Node with no DOM,
+ * and are left out of the jsdom projects.
+ *
+ * @constant SSR_TESTS
+ * @type {string}
+ */
+const SSR_TESTS = '**/*.ssr.test.{ts,tsx}';
+
 export default defineConfig({
   resolve: { alias },
   test: {
@@ -54,6 +63,7 @@ export default defineConfig({
           environment: 'jsdom',
           setupFiles: ['tests/setup/react.ts'],
           include: ['tests/packages/react/**/*.test.{ts,tsx}'],
+          exclude: [SSR_TESTS],
         },
       },
       {
@@ -66,6 +76,18 @@ export default defineConfig({
           setupFiles: ['tests/setup/svelte.ts'],
           server: { deps: { inline: ['@lucide/svelte', '@zag-js/svelte'] } },
           include: ['tests/packages/svelte/**/*.test.ts'],
+          exclude: [SSR_TESTS],
+        },
+      },
+      {
+        extends: true,
+        plugins: [react(), svelte()],
+        test: {
+          name: 'ssr',
+          environment: 'node',
+          setupFiles: ['tests/setup/quiet.ts'],
+          server: { deps: { inline: ['@lucide/svelte', '@zag-js/svelte'] } },
+          include: [`tests/packages/${SSR_TESTS}`],
         },
       },
       {

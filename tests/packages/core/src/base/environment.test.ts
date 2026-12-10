@@ -4,7 +4,11 @@ import {
   DEFAULT_ENVIRONMENT,
   documentOf,
 } from '@arkhe/core';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe('documentOf', () => {
   it('returns a document as is and a shadow root its owner', () => {
@@ -30,5 +34,12 @@ describe('createEnvironment', () => {
   it('takes a container element', () => {
     const box = document.createElement('div');
     expect(createEnvironment({ container: box }).container()).toBe(box);
+  });
+
+  it('names Arkhé and the cause when the root is read with no document', () => {
+    vi.stubGlobal('window', undefined);
+    expect(() => DEFAULT_ENVIRONMENT.getRootNode()).toThrow(
+      /^Arkhé: getRootNode\(\) ran with no document, as in server rendering/,
+    );
   });
 });

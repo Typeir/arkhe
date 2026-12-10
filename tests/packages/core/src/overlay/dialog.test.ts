@@ -50,6 +50,20 @@ describe('dialogMachineProps', () => {
     expect(onOpenChange).toHaveBeenCalledWith(true);
   });
 
+  it('reads the root only on the opening edge, never while closed or not ready', () => {
+    const getRootNode = vi.fn((): Document => {
+      throw new ReferenceError('document is not defined');
+    });
+    const focusReturn = new FocusReturn();
+    const props = (open: boolean, ready?: boolean) =>
+      dialogMachineProps({ ...base, getRootNode, focusReturn, open, ready });
+    expect(props(false).open).toBe(false);
+    expect(props(true, false).open).toBe(false);
+    expect(getRootNode).not.toHaveBeenCalled();
+    expect(() => props(true)).toThrow(ReferenceError);
+    expect(getRootNode).toHaveBeenCalledTimes(1);
+  });
+
   it('returns focus to finalFocus first, then to the remembered neighbour', () => {
     const picked = document.createElement('button');
     const near = document.createElement('button');
