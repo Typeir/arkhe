@@ -78,6 +78,17 @@ export const SPECIMEN_PROGRESS = {
 } as const;
 
 /**
+ * Pane sample: first size and bounds of the side pane and the notes pane, px.
+ *
+ * @constant SPECIMEN_PANES
+ * @type {Readonly<Record<'side' | 'notes', { readonly defaultValue: number; readonly min: number; readonly max: number }>>}
+ */
+export const SPECIMEN_PANES = {
+  side: { defaultValue: 220, min: 120, max: 360 },
+  notes: { defaultValue: 96, min: 48, max: 160 },
+} as const;
+
+/**
  * Section ids and titles, in page order.
  *
  * @constant SPECIMEN_SECTIONS
@@ -98,6 +109,7 @@ export const SPECIMEN_SECTIONS = {
   select: 'Select',
   choices: 'Choices',
   sections: 'Sections',
+  panes: 'Panes',
   ikuisuus: 'Ikuisuus keywords',
 } as const;
 

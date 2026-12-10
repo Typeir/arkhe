@@ -32,13 +32,4 @@ describe('Svelte Specimen', () => {
     );
     expect(screen.queryByRole('button', { name: 'Remove charge' })).toBeNull();
   });
-
-  it('steps the progress value', async () => {
-    render(Specimen);
-    await userEvent.click(screen.getByRole('button', { name: 'More' }));
-    expect(screen.getByRole('progressbar', { name: 'Budget' })).toHaveAttribute(
-      'aria-valuetext',
-      '7 of 10',
-    );
-  });
 });

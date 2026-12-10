@@ -278,6 +278,35 @@ export const PARITY_CASES: readonly ParityCase[] = [
     steps: [click('Expand all'), click('Senses'), click('Expand all')],
   },
   {
+    name: 'separator',
+    steps: [
+      {
+        label: 'focus the layer bar and step right',
+        run: () => {
+          screen.getByRole('separator', { name: 'Resize layers' }).focus();
+          return userEvent.keyboard('{ArrowRight}');
+        },
+      },
+      press('{Shift>}{ArrowLeft}{/Shift}'),
+      press('{End}'),
+      press('{Enter}'),
+      {
+        label: 'focus the notes bar and step down',
+        run: () => {
+          screen.getByRole('separator', { name: 'Resize notes' }).focus();
+          return userEvent.keyboard('{ArrowDown}');
+        },
+      },
+      {
+        label: 'double-click the notes bar',
+        run: () =>
+          userEvent.dblClick(
+            screen.getByRole('separator', { name: 'Resize notes' }),
+          ),
+      },
+    ],
+  },
+  {
     name: 'tabs-folder',
     steps: [
       {

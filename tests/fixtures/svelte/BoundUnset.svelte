@@ -10,6 +10,7 @@ default, and shows what the binding holds.
     Checkbox,
     Collapsible,
     RadioGroup,
+    Separator,
     ToggleGroup,
   } from '@arkhe/svelte';
   import { createRawSnippet } from 'svelte';
@@ -18,10 +19,16 @@ default, and shows what the binding holds.
    * Props of BoundUnset.
    *
    * @interface Props
-   * @property {'checkbox' | 'radio' | 'toggle' | 'accordion' | 'collapsible'} kind - Component under test.
+   * @property {'checkbox' | 'radio' | 'toggle' | 'accordion' | 'collapsible' | 'separator'} kind - Component under test.
    */
   interface Props {
-    kind: 'checkbox' | 'radio' | 'toggle' | 'accordion' | 'collapsible';
+    kind:
+      | 'checkbox'
+      | 'radio'
+      | 'toggle'
+      | 'accordion'
+      | 'collapsible'
+      | 'separator';
   }
 
   let { kind }: Props = $props();
@@ -29,6 +36,7 @@ default, and shows what the binding holds.
   let choice = $state<string | null>();
   let values = $state<readonly string[]>();
   let open = $state<boolean>();
+  let size = $state<number>();
   const items = [
     { value: 'str', label: 'Strength', title: 'Strength' },
     { value: 'dex', label: 'Dexterity', title: 'Dexterity' },
@@ -41,6 +49,7 @@ default, and shows what the binding holds.
     if (kind === 'checkbox') return checked;
     if (kind === 'radio') return choice;
     if (kind === 'collapsible') return open;
+    if (kind === 'separator') return size;
     return values;
   });
 </script>
@@ -58,6 +67,13 @@ default, and shows what the binding holds.
     bind:value={values} />
 {:else if kind === 'accordion'}
   <Accordion {items} {panel} defaultValue={['dex']} bind:value={values} />
+{:else if kind === 'separator'}
+  <Separator
+    label="Resize notes"
+    defaultValue={240}
+    min={120}
+    max={480}
+    bind:value={size} />
 {:else}
   <Collapsible title="Notes" defaultOpen bind:open
     >{@render body()}</Collapsible>

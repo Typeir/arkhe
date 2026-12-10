@@ -231,7 +231,7 @@ Svelte side of the parity scenes. Each scene must match its twin in
   </VirtualList>
 {:else if ['checkbox', 'radio-group', 'toggle-group'].includes(name)}
   <SvelteFormCases {name} />
-{:else if ['collapsible', 'disclosure', 'accordion', 'tabs-folder'].includes(name)}
+{:else if ['collapsible', 'disclosure', 'accordion', 'separator', 'tabs-folder'].includes(name)}
   <SvelteSectionCases {name} />
 {:else}
   missing scene {name}

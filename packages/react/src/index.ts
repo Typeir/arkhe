@@ -45,6 +45,7 @@ export { Progress, type ProgressProps } from './feedback/Progress.js';
 export { RadioGroup, type RadioGroupProps } from './choice/RadioGroup.js';
 export { Search, type SearchProps } from './select/Search.js';
 export { Select, type SelectProps } from './select/Select.js';
+export { Separator, type SeparatorProps } from './section/Separator.js';
 export {
   Skeleton,
   SkeletonGroup,

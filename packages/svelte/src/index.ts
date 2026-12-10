@@ -71,6 +71,10 @@ export {
 export { default as Search, type SearchProps } from './select/Search.svelte';
 export { default as Select, type SelectProps } from './select/Select.svelte';
 export {
+  default as Separator,
+  type SeparatorProps,
+} from './section/Separator.svelte';
+export {
   default as Skeleton,
   type SkeletonProps,
 } from './feedback/Skeleton.svelte';

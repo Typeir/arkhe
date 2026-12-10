@@ -15,7 +15,6 @@ Svelte specimen: every Arkhé component with the shared specimen data.
     NumericInput,
     type NumericValue,
     Popover,
-    Progress,
     Status,
     TextArea,
     TextInput,
@@ -29,13 +28,14 @@ Svelte specimen: every Arkhé component with the shared specimen data.
     SPECIMEN_CHIPS,
     SPECIMEN_ICONS,
     SPECIMEN_MENU,
-    SPECIMEN_PROGRESS,
     SPECIMEN_SECTIONS,
     SPECIMEN_TONES,
   } from '../specimen';
   import ChoiceSection from './ChoiceSection.svelte';
   import CollapseSection from './CollapseSection.svelte';
   import IkuisuusSection from './IkuisuusSection.svelte';
+  import PaneSection from './PaneSection.svelte';
+  import ProgressSection from './ProgressSection.svelte';
   import SelectSection from './SelectSection.svelte';
   import SkeletonSection from './SkeletonSection.svelte';
   import TabsSection from './TabsSection.svelte';
@@ -43,7 +43,6 @@ Svelte specimen: every Arkhé component with the shared specimen data.
   let pressed = $state(false);
   let name = $state('Rhomus');
   let chips = $state<readonly string[]>(SPECIMEN_CHIPS);
-  let value = $state<number>(SPECIMEN_PROGRESS.start);
   let clamped = $state<NumericValue>(5);
   let picked = $state('nothing yet');
   const remove = (chip: string) => {
@@ -139,23 +138,7 @@ Svelte specimen: every Arkhé component with the shared specimen data.
     </div>
   </section>
 
-  <section class="specimen" id="progress">
-    <h2>{SPECIMEN_SECTIONS.progress}</h2>
-    <div class="row">
-      <div class="stack">
-        <Progress
-          {value}
-          max={SPECIMEN_PROGRESS.max}
-          markers={SPECIMEN_PROGRESS.markers}
-          label="Budget"
-          showValue />
-        <div class="row">
-          <Button icon="minus" label="Less" onclick={() => (value -= 1)} />
-          <Button icon="plus" label="More" onclick={() => (value += 1)} />
-        </div>
-      </div>
-    </div>
-  </section>
+  <ProgressSection />
 
   <SkeletonSection />
 
@@ -228,5 +211,6 @@ Svelte specimen: every Arkhé component with the shared specimen data.
   <SelectSection />
   <ChoiceSection />
   <CollapseSection />
+  <PaneSection />
   <IkuisuusSection />
 </main>

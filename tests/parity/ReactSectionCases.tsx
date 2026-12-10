@@ -1,6 +1,6 @@
 /**
  * @fileoverview React side of the section parity scenes: Collapsible,
- * Disclosure, Accordion, nested folder Tabs. Each must match its twin in
+ * Disclosure, Accordion, Separator, nested folder Tabs. Each must match its twin in
  * `SvelteSectionCases.svelte`.
  *
  * @module tests/parity/ReactSectionCases
@@ -10,7 +10,14 @@
  */
 
 import type { ReactNode } from 'react';
-import { Accordion, Button, Collapsible, Disclosure, Tabs } from '@arkhe/react';
+import {
+  Accordion,
+  Button,
+  Collapsible,
+  Disclosure,
+  Separator,
+  Tabs,
+} from '@arkhe/react';
 import { SECTION_ITEMS, TAB_ITEMS, TAB_TEXT } from './scenes';
 
 /**
@@ -43,6 +50,26 @@ export const SECTION_SCENES: Readonly<Record<string, () => ReactNode>> = {
       <Disclosure summary='LUT' name='views'>
         Grid
       </Disclosure>
+    </>
+  ),
+  separator: () => (
+    <>
+      <Separator
+        label='Resize layers'
+        defaultValue={240}
+        min={120}
+        max={480}
+        controls='layers'
+      />
+      <Separator
+        label='Resize notes'
+        defaultValue={200}
+        min={100}
+        max={300}
+        step={10}
+        orientation='horizontal'
+        reverse
+      />
     </>
   ),
   'tabs-folder': () => (

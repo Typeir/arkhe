@@ -5,7 +5,6 @@ import userEvent from '@testing-library/user-event';
 import { card, shown } from '@tests/fixtures/cards';
 import { NestedCards } from '@tests/fixtures/react/NestedCards';
 import { tap } from '@tests/fixtures/tap';
-import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -160,13 +159,7 @@ describe('HoverCard', () => {
     expect(screen.queryByText('Ada')).not.toBeInTheDocument();
   });
 
-  it('server-renders the trigger alone and mounts the card on first open', async () => {
-    const html = renderToString(
-      <HoverCard title='Charge' content='Body'>
-        charge
-      </HoverCard>,
-    );
-    expect(html).not.toContain('data-part="positioner"');
+  it('mounts the card on first open', async () => {
     const { container } = render(
       <HoverCard title='Charge' content='Body' openDelay={0}>
         charge

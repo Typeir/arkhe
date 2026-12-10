@@ -6,6 +6,7 @@ import {
   searchSpecimen,
   SPECIMEN_FOLDERS,
   SPECIMEN_ICONS,
+  SPECIMEN_PANES,
   SPECIMEN_PROGRESS,
   SPECIMEN_RUNES,
 } from '../../../../apps/showcase/src/specimen';
@@ -19,6 +20,13 @@ describe('specimen data', () => {
     expect(SPECIMEN_PROGRESS.start).toBeLessThan(SPECIMEN_PROGRESS.max);
     for (const at of SPECIMEN_PROGRESS.markers)
       expect(at).toBeLessThan(SPECIMEN_PROGRESS.max);
+  });
+
+  it('starts each pane inside its bounds', () => {
+    for (const pane of Object.values(SPECIMEN_PANES)) {
+      expect(pane.defaultValue).toBeGreaterThan(pane.min);
+      expect(pane.defaultValue).toBeLessThan(pane.max);
+    }
   });
 });
 

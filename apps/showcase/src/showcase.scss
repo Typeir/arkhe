@@ -157,6 +157,37 @@ body {
     flex: 1 1 100%;
   }
 
+  .panes {
+    display: flex;
+    block-size: 16rem;
+    border: var(--border-width-xs) solid var(--color-border);
+    overflow: hidden;
+
+    aside,
+    p {
+      box-sizing: border-box;
+      margin: 0;
+      padding: var(--space-2);
+      overflow: auto;
+    }
+
+    aside {
+      flex: none;
+    }
+
+    p {
+      flex: 1;
+      min-block-size: 0;
+    }
+  }
+
+  .panes-main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
   .bare {
     display: grid;
     gap: var(--space-2);

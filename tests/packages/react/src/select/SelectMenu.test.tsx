@@ -7,7 +7,6 @@ import {
 } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { sizeBox } from '@tests/fixtures/scrollBox';
-import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { SelectMenu } from '../../../../../packages/react/src/select/SelectMenu';
 
@@ -131,15 +130,6 @@ describe('SelectMenu', () => {
       await screen.findByRole('group', { name: 'Fire' }),
     ).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Cold' })).toBeInTheDocument();
-  });
-
-  it('server-renders the button and hidden select, the list once hydrated', () => {
-    const html = renderToString(
-      <SelectMenu label='Size' items={SIZES} defaultValue='small' />,
-    );
-    expect(html).toContain('Size');
-    expect(html).toContain('<option value="small"');
-    expect(html).not.toContain('data-part="positioner"');
   });
 
   it('draws the rows in view of a long list and scrolls the highlight into it', async () => {

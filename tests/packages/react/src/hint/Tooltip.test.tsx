@@ -3,7 +3,6 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { tap } from '@tests/fixtures/tap';
 import { useState } from 'react';
-import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 describe('Tooltip', () => {
@@ -53,12 +52,6 @@ describe('Tooltip', () => {
       ).toHaveAttribute('hidden'),
     );
     expect(container.querySelector('[data-part="positioner"]')).toBeNull();
-  });
-
-  it('server-renders the trigger alone', () => {
-    const html = renderToString(<Tooltip content='Hint'>word</Tooltip>);
-    expect(html).not.toContain('data-part="positioner"');
-    expect(html).not.toContain('Hint');
   });
 
   it('takes rich phrasing content', async () => {

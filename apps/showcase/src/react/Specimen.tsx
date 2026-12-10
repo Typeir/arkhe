@@ -21,7 +21,6 @@ import {
   NumericInput,
   type NumericValue,
   Popover,
-  Progress,
   Status,
   TextArea,
   TextInput,
@@ -36,13 +35,14 @@ import {
   SPECIMEN_CHIPS,
   SPECIMEN_ICONS,
   SPECIMEN_MENU,
-  SPECIMEN_PROGRESS,
   SPECIMEN_SECTIONS,
   SPECIMEN_TONES,
 } from '../specimen';
 import { ChoiceSection } from './ChoiceSection';
 import { CollapseSection } from './CollapseSection';
 import { IkuisuusSection } from './IkuisuusSection';
+import { PaneSection } from './PaneSection';
+import { ProgressSection } from './ProgressSection';
 import { SelectSection } from './SelectSection';
 import { SkeletonSection } from './SkeletonSection';
 import { TabsSection } from './TabsSection';
@@ -77,7 +77,6 @@ export const Specimen = (): JSX.Element => {
   const [pressed, setPressed] = useState(false);
   const [name, setName] = useState('Rhomus');
   const [chips, setChips] = useState<readonly string[]>(SPECIMEN_CHIPS);
-  const [value, setValue] = useState<number>(SPECIMEN_PROGRESS.start);
   const [clamped, setClamped] = useState<NumericValue>(5);
   const [picked, setPicked] = useState('nothing yet');
   return (
@@ -178,33 +177,7 @@ export const Specimen = (): JSX.Element => {
           </span>
         ))}
       </Section>
-      <Section id='progress'>
-        <div className='stack'>
-          <Progress
-            value={value}
-            max={SPECIMEN_PROGRESS.max}
-            markers={SPECIMEN_PROGRESS.markers}
-            label='Budget'
-            showValue
-          />
-          <div className='row'>
-            <Button
-              icon='minus'
-              label='Less'
-              onClick={() => {
-                setValue(value - 1);
-              }}
-            />
-            <Button
-              icon='plus'
-              label='More'
-              onClick={() => {
-                setValue(value + 1);
-              }}
-            />
-          </div>
-        </div>
-      </Section>
+      <ProgressSection />
       <SkeletonSection />
       <Section id='status'>
         <div className='stack'>
@@ -267,6 +240,7 @@ export const Specimen = (): JSX.Element => {
       <SelectSection />
       <ChoiceSection />
       <CollapseSection />
+      <PaneSection />
       <IkuisuusSection />
     </main>
   );
