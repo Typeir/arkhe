@@ -1,3 +1,4 @@
+import { claimTooltipLane } from '@arkhe/core';
 import { Tooltip } from '@arkhe/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -148,5 +149,20 @@ describe('Tooltip', () => {
     await userEvent.hover(screen.getByRole('button', { name: 'word' }));
     const hint = await screen.findByRole('tooltip');
     expect(hint.style.pointerEvents).not.toBe('none');
+  });
+
+  it('holds the tooltip lane while open and yields it to the next claim', async () => {
+    render(
+      <Tooltip content='Hint' openDelay={0} closeDelay={0}>
+        word
+      </Tooltip>,
+    );
+    await userEvent.tab();
+    await screen.findByRole('tooltip');
+    const other = vi.fn();
+    const release = claimTooltipLane(other);
+    await waitFor(() => expect(screen.queryByRole('tooltip')).toBeNull());
+    expect(other).not.toHaveBeenCalled();
+    release();
   });
 });

@@ -1,6 +1,7 @@
 /**
  * @fileoverview React side of the Tooltip and HoverCard parity scenes:
- * button, inline and card link triggers, and a hint closed after its first open.
+ * button, inline and card link triggers, a hint closed after its first open,
+ * and delegated tips on SVG marks.
  * Each must match its twin in `SvelteCases.svelte`.
  *
  * @module tests/parity/ReactHintCases
@@ -10,7 +11,15 @@
  */
 
 import type { ReactNode } from 'react';
-import { Button, HoverCard, Tooltip } from '@arkhe/react';
+import {
+  Button,
+  HoverCard,
+  RichTip,
+  richTipAttrs,
+  tipAttrs,
+  TipLayer,
+  Tooltip,
+} from '@arkhe/react';
 
 /**
  * Hint scenes by name.
@@ -49,6 +58,24 @@ export const HINT_SCENES: Readonly<Record<string, () => ReactNode>> = {
       content='Spend to act twice.'>
       charge
     </HoverCard>
+  ),
+  tip: () => (
+    <>
+      <svg role='group' aria-label='Stock' width={40} height={20}>
+        <g tabIndex={0} aria-label='Iron' {...tipAttrs('Iron\n12 units')}>
+          <rect width={10} height={10} />
+        </g>
+        <rect
+          x={20}
+          width={10}
+          height={10}
+          aria-label='Band'
+          {...richTipAttrs('band')}
+        />
+      </svg>
+      <RichTip id='band'>Usual range</RichTip>
+      <TipLayer openDelay={0} closeDelay={0} />
+    </>
   ),
   'hover-card': () => (
     <HoverCard

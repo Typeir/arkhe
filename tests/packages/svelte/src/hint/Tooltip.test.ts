@@ -1,3 +1,4 @@
+import { claimTooltipLane } from '@arkhe/core';
 import { Tooltip } from '@arkhe/svelte';
 import { render, screen, waitFor } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
@@ -6,7 +7,7 @@ import NestedTips from '@tests/fixtures/svelte/NestedTips.svelte';
 import { textSnippet } from '@tests/fixtures/svelte/snippets';
 import { tap } from '@tests/fixtures/tap';
 import { createRawSnippet } from 'svelte';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 const held = () => screen.getByText(/^held /).textContent;
 
@@ -114,5 +115,21 @@ describe('Tooltip', () => {
     await userEvent.hover(screen.getByRole('button', { name: 'word' }));
     const hint = await screen.findByRole('tooltip');
     expect(hint.style.pointerEvents).not.toBe('none');
+  });
+
+  it('holds the tooltip lane while open and yields it to the next claim', async () => {
+    render(Tooltip, {
+      content: 'Hint',
+      openDelay: 0,
+      closeDelay: 0,
+      children: textSnippet('word'),
+    });
+    await userEvent.tab();
+    await screen.findByRole('tooltip');
+    const other = vi.fn();
+    const release = claimTooltipLane(other);
+    await waitFor(() => expect(screen.queryByRole('tooltip')).toBeNull());
+    expect(other).not.toHaveBeenCalled();
+    release();
   });
 });

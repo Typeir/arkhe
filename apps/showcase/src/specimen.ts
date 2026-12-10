@@ -95,6 +95,7 @@ export const SPECIMEN_SECTIONS = {
   tabs: 'Tabs',
   modal: 'Modal',
   floating: 'Floating',
+  tips: 'Delegated tips',
   select: 'Select',
   choices: 'Choices',
   sections: 'Sections',

@@ -1,6 +1,6 @@
 /**
  * @fileoverview Tooltip: a short description on Zag's tooltip machine. One
- * is open at a time. Its content is phrasing only, never links or controls
+ * is open at a time, delegated tips included. Its content is phrasing only, never links or controls
  * (an ARIA tooltip); anything interactive, a link trigger included, belongs
  * in a HoverCard. The body
  * mounts on first open, portalled into the environment's container, so
@@ -16,6 +16,7 @@
 
 import {
   ARKHE_CLASS,
+  claimTooltipLane,
   floatingMachineProps,
   partAttrs,
   type Placement,
@@ -168,6 +169,15 @@ const LiveTooltip = ({
   useLayoutEffect(() => {
     report(hint.trigger);
   });
+  const yieldLane = useEffectEvent(() => {
+    commit(false);
+  });
+  useEffect(() => {
+    if (!api.open) return undefined;
+    return claimTooltipLane(() => {
+      yieldLane();
+    });
+  }, [api.open]);
   useSleepAgain({
     closed: !shown && !api.open && service.state.matches('closed'),
     idle: () => service.state.matches('closed'),
