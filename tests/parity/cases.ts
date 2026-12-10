@@ -123,6 +123,24 @@ function tapText(text: string): ParityStep {
 }
 
 /**
+ * Step: focus focuses the separator named `name` and presses `keys`.
+ *
+ * @function pressOnSeparator
+ * @param {string} name - Accessible name of the separator.
+ * @param {string} keys - Keys, e.g. `{ArrowRight}`.
+ * @returns {ParityStep} Step.
+ */
+function pressOnSeparator(name: string, keys: string): ParityStep {
+  return {
+    label: `focus ${name} and press ${keys}`,
+    run: () => {
+      screen.getByRole('separator', { name }).focus();
+      return userEvent.keyboard(keys);
+    },
+  };
+}
+
+/**
  * Every parity case, in render order.
  *
  * @constant PARITY_CASES
@@ -295,23 +313,11 @@ export const PARITY_CASES: readonly ParityCase[] = [
   {
     name: 'separator',
     steps: [
-      {
-        label: 'focus the layer bar and step right',
-        run: () => {
-          screen.getByRole('separator', { name: 'Resize layers' }).focus();
-          return userEvent.keyboard('{ArrowRight}');
-        },
-      },
+      pressOnSeparator('Resize layers', '{ArrowRight}'),
       press('{Shift>}{ArrowLeft}{/Shift}'),
       press('{End}'),
       press('{Enter}'),
-      {
-        label: 'focus the notes bar and step down',
-        run: () => {
-          screen.getByRole('separator', { name: 'Resize notes' }).focus();
-          return userEvent.keyboard('{ArrowDown}');
-        },
-      },
+      pressOnSeparator('Resize notes', '{ArrowDown}'),
       {
         label: 'double-click the notes bar',
         run: () =>

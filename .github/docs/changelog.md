@@ -4,6 +4,28 @@ Decisions: [decisions.md](decisions.md).
 
 ⚠ Breaking.
 
+## 0.5.0
+
+### Added
+
+- Added [Separator](../../packages/react/src/section/Separator.tsx)
+- Added [TipLayer](../../packages/react/src/hint/TipLayer.tsx): tips for elements that carry `tipAttrs` or `richTipAttrs`, SVG included, with no component per element
+- Added [RichTip](../../packages/react/src/hint/RichTip.tsx)
+- Added [tipAttrs, richTipAttrs, richTipElementAttrs and tipLines](../../packages/core/src/hint/tip.ts)
+- Added [TipDelegate](../../packages/core/src/hint/tipDelegate.ts)
+- Added [claimTooltipLane](../../packages/core/src/hint/lane.ts)
+- Added `around` to [HintNode](../../packages/core/src/hint/hintTree.ts)
+- Added [safePolygon, withinPolygon, convexHull and boxCorners](../../packages/core/src/hint/safeArea.ts)
+- Added [separatorAttrs, separatorKey, clampSize and SeparatorDrag](../../packages/core/src/section/separator.ts)
+
+### Changed
+
+- Changed [Tooltip](../../packages/react/src/hint/Tooltip.tsx) so it closes when a delegated tip opens, and closes one as it opens
+
+### Fixed
+
+- Fixed the Svelte [Tooltip](../../packages/svelte/src/hint/LiveTooltip.svelte) so an effect no longer runs again on every machine update
+
 ## 0.4.1
 
 ### Fixed

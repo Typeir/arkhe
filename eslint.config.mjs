@@ -30,6 +30,7 @@ const IGNORES = [
   'test-results/**',
   'node_modules/**',
   '.ignore/**',
+  '.claude/**',
 ];
 
 /**
