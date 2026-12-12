@@ -4,6 +4,16 @@ Decisions: [decisions.md](decisions.md).
 
 ⚠ Breaking.
 
+## Unreleased
+
+### Added
+
+- Added [Lede](../../packages/react/src/prose/Lede.tsx), [Small](../../packages/react/src/prose/Small.tsx), [Faint](../../packages/react/src/prose/Faint.tsx) and [Quote](../../packages/react/src/prose/Quote.tsx): running text that renders on a server
+- Added [Callout](../../packages/react/src/prose/Callout.tsx) with `tone`, `size` and `tag`; a toned callout shows a default tag
+- Added [DefinitionList](../../packages/react/src/prose/DefinitionList.tsx)
+- Added [Breadcrumb](../../packages/react/src/prose/Breadcrumb.tsx) and [Pager](../../packages/react/src/prose/Pager.tsx), each a navigation named by a `label` prop
+- Added [calloutAttrs, calloutTag, CALLOUT_TAGS and CALLOUT_TONES](../../packages/core/src/prose/callout.ts)
+
 ## 0.5.0
 
 ### Added

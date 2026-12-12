@@ -44,6 +44,14 @@ describe('api checks', () => {
     expect(scan('use-client', 'packages/react/src/index.ts', 'x;')).toEqual([]);
   });
 
+  it("refuses 'use client' on a prose module, which renders on a server", () => {
+    const file = 'packages/react/src/prose/Lede.tsx';
+    expect(scan('use-client', file, 'x;')).toEqual([]);
+    expect(scan('use-client', file, "x;\n'use client';\ny;")).toEqual([
+      { file, line: 2, message: "Prose module with 'use client'." },
+    ]);
+  });
+
   it('wants defaults phrased "Defaults to X."', () => {
     const file = 'packages/core/src/a.ts';
     expect(

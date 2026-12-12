@@ -30,6 +30,7 @@ import {
 import { type JSX, type ReactNode, useState } from 'react';
 import { FORM_SCENES } from './ReactFormCases';
 import { HINT_SCENES } from './ReactHintCases';
+import { PROSE_SCENES } from './ReactProseCases';
 import { SECTION_SCENES } from './ReactSectionCases';
 import { SELECT_SCENES } from './ReactSelectCases';
 import {
@@ -267,6 +268,7 @@ const SCENES: Readonly<Record<string, () => ReactNode>> = {
   ...SELECT_SCENES,
   ...FORM_SCENES,
   ...SECTION_SCENES,
+  ...PROSE_SCENES,
 };
 
 /**

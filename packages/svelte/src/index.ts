@@ -20,12 +20,17 @@ export {
   type ArkheProviderProps,
 } from './base/ArkheProvider.svelte';
 export {
+  default as Breadcrumb,
+  type BreadcrumbProps,
+} from './prose/Breadcrumb.svelte';
+export {
   default as Button,
   type ButtonProps,
   type ButtonSize,
   type ButtonTone,
   type ButtonVariant,
 } from './action/Button.svelte';
+export { default as Callout, type CalloutProps } from './prose/Callout.svelte';
 export {
   default as Checkbox,
   type CheckboxProps,
@@ -40,21 +45,28 @@ export {
   type CollapsibleProps,
 } from './section/Collapsible.svelte';
 export {
+  default as DefinitionList,
+  type DefinitionListProps,
+} from './prose/DefinitionList.svelte';
+export {
   default as Disclosure,
   type DisclosureProps,
 } from './section/Disclosure.svelte';
+export { default as Faint, type FaintProps } from './prose/Faint.svelte';
 export { default as Field, type FieldProps } from './field/Field.svelte';
 export {
   default as HoverCard,
   type HoverCardProps,
 } from './hint/HoverCard.svelte';
 export { default as Icon, type IconProps } from './base/Icon.svelte';
+export { default as Lede, type LedeProps } from './prose/Lede.svelte';
 export { default as Menu, type MenuProps } from './action/Menu.svelte';
 export { default as Modal, type ModalProps } from './overlay/Modal.svelte';
 export {
   default as NumericInput,
   type NumericInputProps,
 } from './field/NumericInput.svelte';
+export { default as Pager, type PagerProps } from './prose/Pager.svelte';
 export { default as Picker, type PickerProps } from './select/Picker.svelte';
 export {
   default as Popover,
@@ -64,6 +76,7 @@ export {
   default as Progress,
   type ProgressProps,
 } from './feedback/Progress.svelte';
+export { default as Quote, type QuoteProps } from './prose/Quote.svelte';
 export {
   default as RadioGroup,
   type RadioGroupProps,
@@ -83,6 +96,7 @@ export {
   default as SkeletonGroup,
   type SkeletonGroupProps,
 } from './feedback/SkeletonGroup.svelte';
+export { default as Small, type SmallProps } from './prose/Small.svelte';
 export { default as Status, type StatusProps } from './feedback/Status.svelte';
 export { default as Tabs, type TabsProps } from './section/Tabs.svelte';
 export {
@@ -123,6 +137,8 @@ export {
 export type {
   AccordionItem,
   ArkheLabels,
+  CalloutSize,
+  CalloutTone,
   CheckboxLook,
   CheckboxSize,
   DialogRole,

@@ -43,6 +43,7 @@ Svelte side of the parity scenes. Each scene must match its twin in
     TWIN_TABS,
   } from './scenes';
   import SvelteFormCases from './SvelteFormCases.svelte';
+  import SvelteProseCases from './SvelteProseCases.svelte';
   import SvelteSectionCases from './SvelteSectionCases.svelte';
 
   /**
@@ -252,6 +253,8 @@ Svelte side of the parity scenes. Each scene must match its twin in
   <SvelteFormCases {name} />
 {:else if ['collapsible', 'disclosure', 'accordion', 'separator', 'tabs-folder'].includes(name)}
   <SvelteSectionCases {name} />
+{:else if name === 'prose'}
+  <SvelteProseCases {name} />
 {:else}
   missing scene {name}
 {/if}
