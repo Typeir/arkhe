@@ -99,3 +99,17 @@ export function buttonSnippet(text: string): Snippet {
     render: () => `<button type="button">${text}</button>`,
   }));
 }
+
+/**
+ * Builds a snippet that renders one term and its description.
+ *
+ * @function pairSnippet
+ * @param {string} term - Term text.
+ * @param {string} description - Description text.
+ * @returns {Snippet} Snippet.
+ */
+export function pairSnippet(term: string, description: string): Snippet {
+  return createRawSnippet(() => ({
+    render: () => `<div><dt>${term}</dt><dd>${description}</dd></div>`,
+  }));
+}

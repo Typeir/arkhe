@@ -200,6 +200,50 @@ describe('arkhe.css', () => {
     }
   });
 
+  it("caps prose measures in ch and draws a quotation's cite as its source line", () => {
+    expect(declarations('lede', 'root')).toContain('max-inline-size: 72ch');
+    expect(declarations('quote', 'root')).toContain('max-inline-size: 64ch');
+    expect(declarations('callout', 'root')).toContain('max-inline-size: 74ch');
+    expect(declarations('quote', 'root', ' cite')).toMatch(
+      /display: block;[^}]*font-style: normal/,
+    );
+  });
+
+  it('sets a definition list in two columns, terms as wide as the longest', () => {
+    expect(declarations('definition-list', 'root')).toContain(
+      'grid-template-columns: max-content 1fr',
+    );
+    expect(declarations('definition-list', 'root', ' dd')).toContain(
+      'margin: 0',
+    );
+  });
+
+  it('spreads a pager along a rule and keeps a breadcrumb small', () => {
+    expect(declarations('pager', 'root')).toMatch(
+      /justify-content: space-between;[^}]*border-block-start: var\(--border-width-xs\) solid var\(--color-border\)/,
+    );
+    expect(declarations('breadcrumb', 'root')).toContain('font-size: 0.875rem');
+  });
+
+  it('rules a callout with its tone, thin when small', () => {
+    expect(declarations('callout', 'root')).toContain(
+      'border-inline-start: 3px solid var(--callout-tone)',
+    );
+    expect(declarations('callout', 'root', '[data-tone=warning]')).toContain(
+      '--callout-tone: var(--color-warning)',
+    );
+    expect(declarations('callout', 'root', '[data-size=s]')).toContain(
+      'border-inline-start-width: var(--border-width-s)',
+    );
+    expect(
+      declarations(
+        'callout',
+        'root',
+        ':not([data-tone=neutral]) > [data-part=tag]',
+      ),
+    ).toContain('color: var(--callout-tone)');
+  });
+
   it('writes every colour once, as a light-dark pair', () => {
     expect(CSS).toMatch(
       /:root\[data-theme=light\] \{\s*color-scheme: light;\s*\}/,

@@ -36,6 +36,7 @@ Svelte specimen: every Arkhé component with the shared specimen data.
   import IkuisuusSection from './IkuisuusSection.svelte';
   import PaneSection from './PaneSection.svelte';
   import ProgressSection from './ProgressSection.svelte';
+  import ProseSection from './ProseSection.svelte';
   import SelectSection from './SelectSection.svelte';
   import SkeletonSection from './SkeletonSection.svelte';
   import TabsSection from './TabsSection.svelte';
@@ -214,5 +215,6 @@ Svelte specimen: every Arkhé component with the shared specimen data.
   <ChoiceSection />
   <CollapseSection />
   <PaneSection />
+  <ProseSection />
   <IkuisuusSection />
 </main>

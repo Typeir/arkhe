@@ -111,6 +111,7 @@ export const SPECIMEN_SECTIONS = {
   choices: 'Choices',
   sections: 'Sections',
   panes: 'Panes',
+  prose: 'Prose',
   ikuisuus: 'Ikuisuus keywords',
 } as const;
 

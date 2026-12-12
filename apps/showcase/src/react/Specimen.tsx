@@ -43,6 +43,7 @@ import { CollapseSection } from './CollapseSection';
 import { IkuisuusSection } from './IkuisuusSection';
 import { PaneSection } from './PaneSection';
 import { ProgressSection } from './ProgressSection';
+import { ProseSection } from './ProseSection';
 import { SelectSection } from './SelectSection';
 import { SkeletonSection } from './SkeletonSection';
 import { TabsSection } from './TabsSection';
@@ -249,6 +250,7 @@ export const Specimen = (): JSX.Element => {
       <ChoiceSection />
       <CollapseSection />
       <PaneSection />
+      <ProseSection />
       <IkuisuusSection />
     </main>
   );

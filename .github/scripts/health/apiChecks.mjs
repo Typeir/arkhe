@@ -1,7 +1,8 @@
 /**
  * @fileoverview Health checks for the shape of Arkhé's sources (P79): part
  * attributes through `partAttrs()`, `@module` tags that name their file,
- * `'use client'` on every React module, one phrasing for documented
+ * `'use client'` on every React module but the prose family, which must
+ * render on a server and so never carries it, one phrasing for documented
  * defaults, and readonly arrays out of core.
  *
  * @module .github/scripts/health/apiChecks
@@ -69,6 +70,34 @@ function moduleTagFailures(file, content) {
 }
 
 /**
+ * React modules that render on a server: the prose family.
+ *
+ * @constant SERVER_MODULE
+ * @type {RegExp}
+ */
+const SERVER_MODULE = /^packages\/react\/src\/prose\//;
+
+/**
+ * Finds a React module on the wrong side of the client boundary: a server
+ * module that carries `'use client'`, or any other that lacks it.
+ *
+ * @function useClientFailures
+ * @param {string} file - File path.
+ * @param {string} content - Source text.
+ * @returns {{ file: string, line: number, message: string }[]} At most one failure.
+ */
+function useClientFailures(file, content) {
+  const directive = /^'use client';$/m.exec(content);
+  if (SERVER_MODULE.test(file)) {
+    if (!directive) return [];
+    const line = content.slice(0, directive.index).split('\n').length;
+    return [{ file, line, message: "Prose module with 'use client'." }];
+  }
+  if (directive) return [];
+  return [{ file, line: 1, message: "React module without 'use client'." }];
+}
+
+/**
  * Shape checks, run with the other file checks.
  *
  * @constant API_CHECKS
@@ -99,10 +128,7 @@ export const API_CHECKS = [
     applies: (file) =>
       /^packages\/react\/src\/.*\.(ts|tsx)$/.test(file) &&
       file !== 'packages/react/src/index.ts',
-    scan: (file, content) =>
-      /^'use client';$/m.test(content)
-        ? []
-        : [{ file, line: 1, message: "React module without 'use client'." }],
+    scan: useClientFailures,
   },
   {
     name: 'jsdoc-defaults',
