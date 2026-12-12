@@ -1,5 +1,11 @@
 # Arkhé
 
+The source of everything.
+
+Arkhé is a component library for React and Svelte that does not pollute your site with shadow DOM.
+It behaves predictably, does not wrestle style touchups and is easy to patch or work around.
+It also hates circles.
+
 ## Packages
 
 | Package         | Mirror                                                        |
@@ -16,8 +22,8 @@
 ## Install
 
 ```bash
-npm install github:Typeir/arkhe-react#v0.5.0
-npm install github:Typeir/arkhe-svelte#v0.5.0
+npm install github:Typeir/arkhe-react#v0.6.0
+npm install github:Typeir/arkhe-svelte#v0.6.0
 ```
 
 ## Use

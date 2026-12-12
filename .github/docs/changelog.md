@@ -4,7 +4,7 @@ Decisions: [decisions.md](decisions.md).
 
 ⚠ Breaking.
 
-## Unreleased
+## 0.6.0
 
 ### Added
 
